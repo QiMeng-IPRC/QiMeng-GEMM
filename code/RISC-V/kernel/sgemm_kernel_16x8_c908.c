@@ -258,7 +258,7 @@ int gemm_kernel(long bm,long bn,long bk,float alpha,float* ba,float* bb,float* C
 				 "v0", "v1", "v2", "v3",
 				 "v4", "v5", "v6", "v7",
 				 "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
-				 "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
+				 "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "memory");
 #else
 				"M8x8_ALPHA:                    \n\t"
 				"vsetvli    t4,   zero, e32, m8 \n\t"
@@ -282,7 +282,7 @@ int gemm_kernel(long bm,long bn,long bk,float alpha,float* ba,float* bb,float* C
 				 "v0", "v1", "v2", "v3",
 				 "v4", "v5", "v6", "v7",
 				 "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
-				 "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
+				 "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "memory");
 
 #endif
 	   }
@@ -398,7 +398,7 @@ int gemm_kernel(long bm,long bn,long bk,float alpha,float* ba,float* bb,float* C
 				 "v0", "v1", "v2", "v3",
 				 "v4", "v5", "v6", "v7",
 				 "v16", "v18", "v20", "v22", 
-				 "v24", "v26", "v28",  "v30");
+				 "v24", "v26", "v28",  "v30", "memory");
 	   }
 	   if(bm&4){
 		   ptrbb = bb;
@@ -507,7 +507,7 @@ int gemm_kernel(long bm,long bn,long bk,float alpha,float* ba,float* bb,float* C
 				 "v0", "v1", "v2", "v3",
 				 "v4", "v5", "v6", "v7",
 				 "v16", "v18", "v20", "v22", 
-				 "v24", "v26", "v28",  "v30");
+				 "v24", "v26", "v28",  "v30", "memory");
        }
 #if 1
 	   if(bm&2){
@@ -810,7 +810,7 @@ int gemm_kernel(long bm,long bn,long bk,float alpha,float* ba,float* bb,float* C
 				 "ft11", "ft0", "ft1", "ft2","ft3",
 				 "v0", "v1", "v2", "v3",
 				 "v4", "v5", "v6", "v7",
-				 "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23");
+				 "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "memory");
 
 	   }
 	   if(bm&8){
@@ -885,7 +885,7 @@ int gemm_kernel(long bm,long bn,long bk,float alpha,float* ba,float* bb,float* C
 				:"cc", "t0", 
 				 "ft11", "ft0", "ft1", "ft2","ft3",
 				 "v0", "v1", "v2", "v3",
-				 "v16", "v18", "v20", "v22");
+				 "v16", "v18", "v20", "v22", "memory");
 	   }
 
 	   if(bm&4){
